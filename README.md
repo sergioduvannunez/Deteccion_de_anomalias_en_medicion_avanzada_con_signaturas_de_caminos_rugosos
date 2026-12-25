@@ -1,11 +1,11 @@
 # Rough Paths Lab
 
-**Detección de anomalías por Rough Path Signatures** (muestra AMI real anonimizada +
+**Detección de anomalías por Rough Path Signatures** (resultados agregados sobre consumo AMI +
 3 contextos simulados multivariados) **y Ecuaciones Diferenciales Neuronales** con la
 construcción completa **RNN → Neural ODE → Neural CDE → Neural RDE**.
 
 > Proyecto deliberadamente **ligero**: pocos datos pero entendibles (~10 MB en total).
-> Todo es reproducible desde los datos incluidos. Documentación completa del código
+> Los datos de consumo AMI son privados y no se distribuyen. Documentación completa del código
 > en [`docs/instructivo_codigo.tex`](docs/instructivo_codigo.tex).
 
 ## Inicio rápido
@@ -51,11 +51,11 @@ El servidor fusiona los artefactos de `outputs/` en un `datos.json` y sirve la S
 │
 ├── outputs/            ← artefactos pre-calculados (los consume el frontend)
 │   ├── tablas_framework/    métricas PU + Jaccard AMI (4 modos de muestreo)
-│   ├── series/              pares normal/anómala AMI + detecciones
 │   ├── simulados/           métricas + Jaccard + pares + detecciones (3 contextos)
 │   └── neuralde/            curvas, Van der Pol, trayectorias z(t), log-signaturas
 │
-├── Raw_Processed/      ← MUESTRA AMI anonimizada (60 medidores, 1 mes, ~44 KB)
+├── replicacion/        ← código de la réplica del artículo en Julia (Pluto)
+├── docs/index.html     ← la misma réplica, ya ejecutada, para leer en el navegador
 ├── docs/instructivo_codigo.tex   ← documentación completa del código (LaTeX)
 ├── Iniciar Rough Paths Lab.bat   ← lanzador de doble clic (Windows)
 ├── Regenerar datos.bat           ← re-ejecuta los pipelines
@@ -67,15 +67,14 @@ El servidor fusiona los artefactos de `outputs/` en un `datos.json` y sirve la S
 ```bash
 python -m backend.pipeline_anomalias    # 3 contextos simulados (~1 min)
 python -m backend.pipeline_neuralde     # 20 entrenamientos + demos (~2 min)
-python -m backend.pipeline_ami --demo   # demo AMI sobre la muestra incluida
+python -m backend.pipeline_ami --demo   # demo AMI: requiere datos propios en Raw_Processed/
 ```
 
-> **Sobre los datos AMI.** Los resultados de AMI que muestra el frontend se
-> calcularon con el dataset completo original (~7 GB, un año), **no incluido** por
-> tamaño y privacidad. En su lugar se incluye una **muestra anonimizada** (la columna
-> `ID` del medidor se sustituyó por códigos `AMI_xxxx`; ver `backend/crear_muestra_ami.py`)
-> que ilustra la estructura y permite la demo `--demo`. Los 3 contextos simulados y los
-> modelos neuronales son 100 % reproducibles desde el código.
+> **Sobre los datos AMI.** Los resultados de AMI se calcularon con datos de consumo
+> **privados, que no se incluyen aquí**, ni completos ni como muestra. El repositorio
+> sólo contiene resultados agregados (tasas de detección y matrices de Jaccard). Las
+> secciones de la web que dibujaban casas reales quedan vacías. Los 3 contextos simulados
+> y los modelos neuronales son 100 % reproducibles desde el código.
 
 ## Los dos temas y su unión
 

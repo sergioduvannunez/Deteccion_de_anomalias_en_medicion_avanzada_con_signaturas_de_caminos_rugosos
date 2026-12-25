@@ -139,6 +139,8 @@ def build_data():
         "FAM_COLOR": FAM_COLOR, "FAM_LABEL": FAM_LABEL,
         "DETECTORES": DETECTORES, "DET_FAM": DET_FAM,
         "ANOM_COLOR": ANOM_COLOR, "DESCRIP": DESCRIP,
+        # Los datos de consumo son privados: sin outputs/series/ no se dibujan casas.
+        "pares": [], "meta_pares": [], "detecciones": [], "N_CASAS_REF": 0,
     }
 
     # ══ Bloque AMI (CSV pre-calculados del framework) ══════════════════════════
@@ -154,11 +156,10 @@ def build_data():
         hcols = [f"h{i}" for i in range(168)]
         data["pares"] = [
             {"casa_idx": int(r["casa_idx"]), "tipo": r["tipo"],
-             "ID": str(r["ID"]), "mes": str(r["mes"]),
+             "ID": f"casa {int(r['casa_idx']) + 1}", "mes": str(r["mes"]),
              "h": [_clean(r[c]) for c in hcols]}
             for _, r in pares_df.iterrows()]
         data["N_CASAS_REF"] = int(pares_df["casa_idx"].max()) + 1
-        data["meta_pares"] = _df_records(os.path.join(SERIES_DIR, "meta_pares.csv"))
         data["detecciones"] = _df_records(os.path.join(SERIES_DIR, "detecciones_pares.csv"))
         print(f"  [OK] AMI: {len(data['pares'])} series, "
               f"{len(data['jaccard'])} matrices Jaccard")

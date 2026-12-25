@@ -45,7 +45,6 @@ def main():
         (os.path.join(front, "css"), "css"),
         (os.path.join(front, "js"), "js"),
         (os.path.join(outputs, "tablas_framework"), "outputs/tablas_framework"),
-        (os.path.join(outputs, "series"), "outputs/series"),
         (os.path.join(outputs, "simulados"), "outputs/simulados"),
         (os.path.join(outputs, "neuralde"), "outputs/neuralde"),
     ]

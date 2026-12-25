@@ -30,7 +30,13 @@ dist/
 .DS_Store
 
 # ─── Datos crudos AMI ───────────────────────────────────────────────────────
-# Se sube SOLO la muestra anonimizada (pequeña); cualquier otro .parquet que
-# pongas en Raw_Processed/ queda excluido para no subir datos pesados/sensibles.
-Raw_Processed/*
-!Raw_Processed/ACTIVE_Enero_0.parquet
+# Ningún dato de consumo se sube, ni siquiera una muestra.
+Raw_Processed/
+outputs/series/
+outputs/multiescala/
+cache/
+*.parquet
+*.npz
+*.npy
+*.f32
+*.i32
