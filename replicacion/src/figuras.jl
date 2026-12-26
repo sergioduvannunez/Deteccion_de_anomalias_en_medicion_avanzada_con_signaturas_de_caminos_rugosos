@@ -431,7 +431,7 @@ function fig_energia(ref)
     ep = ref.energia_panel
     bx, by = Float64.(ep["bins_x"]), Float64.(ep["bins_y"])
     m = Float64(ep["med_log"])
-    p = bar(bx, by, bar_width=0.05, c=:gray80, lc=:gray70, lw=0.4, label="panel enero (12 000 semanas > 0)",
+    p = bar(bx, by, bar_width=0.05, c=:gray80, lc=:gray70, lw=0.4, label="panel enero (11 494 semanas > 0)",
             xlabel="log₁₀ de la energía semanal E (Wh)", ylabel="densidad",
             title="Por qué el umbral poblacional anti-detecta las derivaciones")
     for (x, n, c) in ((m, "mediana", :black), (m + log10(0.45), "mediana × 0.45 (P15.7)", MAG), (m - 1.0, "mediana × 0.10 (P5.0)", ROJO))

@@ -295,7 +295,7 @@ function construir_auditoria(carga, ref, replica, rehecho, sim)
         V
     end
 
-    # 10. Anti-detección y distribución de energía (panel de 12 000 semanas con consumo positivo)
+    # 10. Anti-detección y distribución de energía (11 494 semanas con consumo positivo, de las 12 000 del panel)
     V_escala = let
         ep = ref.energia_panel
         clase(R, t) = mean(R.DR[1:13, TIPO[t]])
@@ -305,7 +305,7 @@ function construir_auditoria(carga, ref, replica, rehecho, sim)
             [verifica("réplica", "$t: media de los 13 de magnitud", a, clase(replica["annual"], t); tol=0.01)
              for (t, a) in (("SuddenDrop", "0.0020"), ("PartialBypass", "0.023"), ("Smoothing", "0.031"))],
             [
-                verifica("recálculo", "Panel enero (12 000 sem.): décadas entre P1 y P99", "3.71", Float64(ep["decadas"])),
+                verifica("recálculo", "Panel enero (11 494 sem. con consumo): décadas entre P1 y P99", "3.71", Float64(ep["decadas"])),
                 verifica("recálculo", "Panel enero: rango intercuartílico de log₁₀E", "0.42", Float64(ep["iqr_log"])),
                 verifica("recálculo", "Panel enero: percentil al que cae la mediana × 0.10", "5.0", Float64(ep["p10"])),
                 verifica("recálculo", "Panel enero: percentil al que cae la mediana × 0.45", "15.7", Float64(ep["p45"])),

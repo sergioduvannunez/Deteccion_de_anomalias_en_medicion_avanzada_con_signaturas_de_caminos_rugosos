@@ -629,7 +629,7 @@ marcador(aud.V_mapa)
 md"""
 ## $(HTML("<a id='s5.4'></a>"))5.4 Anti-detección poblacional de derivaciones frente a comparación con el propio historial
 
-En las anomalías de escala, los 13 detectores de magnitud caen muy por debajo del azar (`SuddenDrop`: ``0.0020``; `PartialBypass`: ``0.023``; `Smoothing`: ``0.031``). La razón estadística es la heterogeneidad transversal de la red: en las ``12\,000`` semanas con consumo positivo del panel de enero, ``\log_{10} E`` abarca ``3.71`` décadas entre ``P_1`` y ``P_{99}`` (RIC ``0.42``), por lo que multiplicar la mediana por ``0.45`` o ``0.10`` desplaza la semana hacia los percentiles ``15.7`` y ``5.0``, densamente poblados por usuarios pequeños normales.
+En las anomalías de escala, los 13 detectores de magnitud caen muy por debajo del azar (`SuddenDrop`: ``0.0020``; `PartialBypass`: ``0.023``; `Smoothing`: ``0.031``). La razón estadística es la heterogeneidad transversal de la red: en las ``11\,494`` semanas con consumo positivo, de las ``12\,000`` del panel de enero, ``\log_{10} E`` abarca ``3.71`` décadas entre ``P_1`` y ``P_{99}`` (RIC ``0.42``), por lo que multiplicar la mediana por ``0.45`` o ``0.10`` desplaza la semana hacia los percentiles ``15.7`` y ``5.0``, densamente poblados por usuarios pequeños normales.
 
 Por el contrario, en los **``632\,914`` pares de meses consecutivos con consumo positivo** de un mismo medidor en 2023, la mediana de ``|\Delta E / E|`` es apenas **``8.5\,\%``** (RIC ``3.8\text{--}17.2\,\%``; **``7.3\,\%``** al descontar el número de días de cada mes), muy lejos del escalón de ``-40\,\%`` a ``-70\,\%`` de una derivación.
 """
