@@ -35,6 +35,8 @@ Raw_Processed/
 outputs/series/
 outputs/multiescala/
 cache/
+# La réplica sí incluye sus resultados agregados (JSON sin lecturas de medidores).
+!replicacion/cache/
 *.parquet
 *.npz
 *.npy

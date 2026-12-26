@@ -1,3 +1,11 @@
+# Detección de anomalías en medición avanzada: magnitud y forma de la curva de carga con signaturas de caminos rugosos
+
+**Sergio Duvan Nuñez Sanchez, Javier Alveiro Rosero García, Juan Carlos Galvis Arrieta** — Universidad Nacional de Colombia
+
+**[Abrir el cuaderno ya ejecutado](https://sergioduvannunez.github.io/Deteccion_de_anomalias_en_medicion_avanzada_con_signaturas_de_caminos_rugosos/)**: demostraciones, figuras y comprobación de las cifras del artículo. El código está en [`replicacion/`](replicacion/).
+
+El repositorio incluye además *Rough Paths Lab*, la aplicación web que acompaña al estudio.
+
 # Rough Paths Lab
 
 **Detección de anomalías por Rough Path Signatures** (resultados agregados sobre consumo AMI +
